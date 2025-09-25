@@ -1,3 +1,4 @@
+import type { HangmanDrawingProps } from "../types";
 const HEAD = (
   <div
     style={{
@@ -83,9 +84,7 @@ const LEFT_LEG = (
   />
 );
 const BODY_PARTS = [HEAD, BODY, RIGHT_ARM, LEFT_ARM, RIGHT_LEG, LEFT_LEG];
-type HangmanDrawingProps = {
-  numberOfGuesses: number;
-};
+
 export function HangmanDrawing({ numberOfGuesses }: HangmanDrawingProps) {
   return (
     <div style={{ position: "relative" }}>

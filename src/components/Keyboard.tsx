@@ -1,4 +1,5 @@
-import styles from "../Keyboard.module.css";
+import styles from "../styles/Keyboard.module.css";
+import type { KeyboardProps } from "../types";
 const KEYS = [
   "a",
   "b",
@@ -27,12 +28,7 @@ const KEYS = [
   "y",
   "z",
 ];
-type KeyboardProps = {
-  activeLetter: string[];
-  disabled?: boolean;
-  inactiveLetter: string[];
-  addGuessedLetter: (letter: string) => void;
-};
+
 export function Keyboard({
   activeLetter,
   disabled,

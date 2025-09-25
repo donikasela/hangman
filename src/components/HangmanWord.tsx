@@ -1,12 +1,9 @@
-type HangmanWordProps = {
-  guessedLetters: string[];
-  wordToGuess: string;
-  reveal?: boolean;
-};
+import type { HangmanWordProps } from "../types";
+
 export function HangmanWord({
   guessedLetters,
   wordToGuess,
-  reveal = false,
+  reveal,
 }: HangmanWordProps) {
   return (
     <div
