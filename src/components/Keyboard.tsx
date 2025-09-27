@@ -20,7 +20,7 @@ export function Keyboard({
             return (
               <button
                 key={key}
-                className={`bg-[#EBF4F9] rounded-lg h-12 w-11 font-medium uppercase shadow-sm transition-all duration-200
+                className={`bg-[#EBF4F9] rounded-lg h-12 w-11 font-medium uppercase shadow-sm transition-all duration-200 text-neutral-950
                   ${isActive ? "text-white  bg-emerald-300" : isInactive ? "text-white  bg-red-300" : "text-gray-700 hover:bg-gray-200 hover:border-gray-400 hover:shadow-md active:scale-95"}
                   ${disabled && !isActive && !isInactive ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                 onClick={() => addGuessedLetter(key.toLowerCase())}

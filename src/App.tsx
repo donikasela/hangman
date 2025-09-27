@@ -12,18 +12,10 @@ function App() {
     isWinner,
     addGuessedLetter,
   } = useHangman();
+
   return (
-    <div
-      style={{
-        maxWidth: "800px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "2rem",
-        margin: "0 auto",
-        alignItems: "center",
-      }}
-    >
-      <div style={{ fontSize: "2rem", textAlign: "center" }}>
+    <div className="max-w-[800px] flex flex-col gap-8 mx-auto items-center">
+      <div className="text-2xl text-center">
         {isWinner && "Winner! - Press Enter to play again"}
         {isLoser && "Better Luck Next Time - Press Enter to play again"}
       </div>
@@ -33,7 +25,7 @@ function App() {
         guessedLetters={guessedLetters}
         wordToGuess={wordToGuess}
       />
-      <div style={{ alignSelf: "stretch" }}>
+      <div className="w-full">
         <Keyboard
           disabled={isWinner || isLoser}
           activeLetter={guessedLetters.filter((letter) =>
