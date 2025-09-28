@@ -1,6 +1,7 @@
 import { HangmanDrawing } from "./components/HangmanDrawing";
 import { HangmanWord } from "./components/HangmanWord";
 import { Keyboard } from "./components/Keyboard";
+import ResultModal from "./components/ResultModal";
 import { useHangman } from "./hooks/useHangman";
 
 function App() {
@@ -15,10 +16,7 @@ function App() {
 
   return (
     <div className="max-w-[800px] flex flex-col gap-8 mx-auto items-center">
-      <div className="text-2xl text-center">
-        {isWinner && "Winner! - Press Enter to play again"}
-        {isLoser && "Better Luck Next Time - Press Enter to play again"}
-      </div>
+      <ResultModal isOpen={isWinner || isLoser} isWinner={isWinner} />
       <HangmanDrawing numberOfGuesses={incorrectLetters.length} />
       <HangmanWord
         reveal={isLoser}
