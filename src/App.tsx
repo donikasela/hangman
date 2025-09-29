@@ -26,7 +26,11 @@ function App() {
         onRestart={() => resetGame()}
       />
       <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} />
-      <ResultModal isOpen={isWinner || isLoser} isWinner={isWinner} />
+      <ResultModal
+        isOpen={isWinner || isLoser}
+        isWinner={isWinner}
+        onClose={resetGame}
+      />
       <HangmanDrawing numberOfGuesses={incorrectLetters.length} />
       <HangmanWord
         reveal={isLoser}
