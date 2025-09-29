@@ -38,10 +38,10 @@ export default function ResultModal({
             to play again
           </p>
           <button
-            className="text-xs text-gray-500 px-6 py-2 border-2 border-neutral-950 rounded-lg hover:bg-gray-100 transition cursor-pointer"
+            className="text-xs text-gray-500 px-6 py-2 border-2 border-neutral-950 rounded-lg hover:bg-gray-100 transition cursor-pointer lg:hidden"
             onClick={onClose}
           >
-            Play asgain
+            Play again
           </button>
         </div>
       </div>
