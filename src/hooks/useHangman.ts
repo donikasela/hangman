@@ -31,7 +31,6 @@ export function useHangman() {
     const handler = (e: KeyboardEvent) => {
       const key = e.key;
       if (!key.match(/^[a-z]$/)) return;
-
       e.preventDefault();
       addGuessedLetter(key);
     };
@@ -40,12 +39,10 @@ export function useHangman() {
       document.removeEventListener("keydown", handler);
     };
   }, [addGuessedLetter]);
-
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const key = e.key;
       if (key !== "Enter") return;
-
       e.preventDefault();
       resetGame();
     };
