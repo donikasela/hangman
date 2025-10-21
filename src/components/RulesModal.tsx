@@ -26,7 +26,7 @@ export default function RulesModal({ isOpen, onClose }: RulesModalProps) {
           </svg>
         </div>
         <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-          Game Rules
+          How To Play
         </h2>
         <p className="text-gray-600 text-sm mb-6">
           Guess the word by selecting letters using your
@@ -37,8 +37,9 @@ export default function RulesModal({ isOpen, onClose }: RulesModalProps) {
           <span className="font-mono bg-gray-100 px-2 py-1 rounded text-xs mx-1">
             Clicking
           </span>
-          . Each wrong guess adds a piece to the hangman. You lose when the
-          drawing is complete!
+          the letters on the screen. <br />
+          Each wrong guess adds a piece to the hangman.
+          <br /> You lose when the drawing is complete!
         </p>
         <p className="text-gray-600 text-sm mb-6">
           You get
@@ -49,7 +50,7 @@ export default function RulesModal({ isOpen, onClose }: RulesModalProps) {
         </p>
         <button
           onClick={onClose}
-          className="px-6 py-2 border-2 border-neutral-950 text-gray-500 rounded-lg hover:bg-gray-100 transition cursor-pointer"
+          className="px-8 py-2 bg-neutral-950 text-gray-100 rounded-full hover:bg-neutral-800 transition cursor-pointer text-sm"
         >
           Got it!
         </button>

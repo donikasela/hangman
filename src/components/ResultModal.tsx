@@ -30,15 +30,8 @@ export default function ResultModal({
           </>
         )}
         <div className="mt-8 pt-6 border-t border-gray-100">
-          <p className="hidden lg:inline-block text-xs text-gray-500">
-            Press
-            <span className="font-mono bg-gray-100 px-2 py-1 rounded text-xs">
-              Enter
-            </span>
-            to play again
-          </p>
           <button
-            className="text-xs text-gray-500 px-6 py-2 border-2 border-neutral-950 rounded-lg hover:bg-gray-100 transition cursor-pointer lg:hidden"
+            className="text-sm px-8 py-2 bg-neutral-950 text-gray-100 border-2 rounded-full hover:bg-neutral-800 transition cursor-pointer"
             onClick={onClose}
           >
             Play again

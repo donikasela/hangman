@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import words from "../data/wordList.json";
+import { toast } from "react-hot-toast";
 
 function getWord() {
   return words[Math.floor(Math.random() * words.length)];
 }
-export function useHangman() {
+
+export function useHangman(disabled = false) {
   const [wordToGuess, setWordToGuess] = useState(getWord);
   const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
 
@@ -28,29 +30,24 @@ export function useHangman() {
     setWordToGuess(getWord());
   }, []);
   useEffect(() => {
+    if (disabled) return;
     const handler = (e: KeyboardEvent) => {
-      const key = e.key;
-      if (!key.match(/^[a-z]$/)) return;
+      const key: string = e.key;
+      if (!key.match(/^[a-z]$/)) {
+        toast.error("Please press a letter from A-Z.", {
+          id: "invalid-key",
+          duration: 2000,
+          style: { padding: "16px", color: "#6a7282" },
+          iconTheme: { primary: "#0a0a0a", secondary: "#FFFAEE" },
+        });
+        return;
+      }
       e.preventDefault();
       addGuessedLetter(key);
     };
     document.addEventListener("keydown", handler);
-    return () => {
-      document.removeEventListener("keydown", handler);
-    };
-  }, [addGuessedLetter]);
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      const key = e.key;
-      if (key !== "Enter") return;
-      e.preventDefault();
-      resetGame();
-    };
-    document.addEventListener("keypress", handler);
-    return () => {
-      document.removeEventListener("keypress", handler);
-    };
-  }, [resetGame]);
+    return () => document.removeEventListener("keydown", handler);
+  }, [addGuessedLetter, disabled]);
   return {
     wordToGuess,
     guessedLetters,
