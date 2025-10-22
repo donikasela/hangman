@@ -17,14 +17,24 @@ export default function Footer() {
           </a>
         </p>
       </div>
-      <a
-        href="https://github.com/donikasela/hangman"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:underline"
-      >
-        GitHub
-      </a>
+      <div className="flex flex-col flex-wrap">
+        <a
+          href="https://github.com/donikasela/hangman"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/donikasela/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          Linkedin
+        </a>
+      </div>
     </footer>
   );
 }

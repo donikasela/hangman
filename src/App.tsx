@@ -7,20 +7,22 @@ import ResultModal from "./components/ResultModal";
 import RulesModal from "./components/RulesModal";
 import { useHangman } from "./hooks/useHangman";
 import Footer from "./components/Footer";
+import { Toaster } from "react-hot-toast";
 
 function App() {
+  const [showRules, setShowRules] = useState(true);
   const {
+    isWinner,
+    isLoser,
     wordToGuess,
     guessedLetters,
     incorrectLetters,
-    isLoser,
-    isWinner,
     addGuessedLetter,
     resetGame,
-  } = useHangman();
-  const [showRules, setShowRules] = useState(true);
+  } = useHangman(showRules);
   return (
     <div className="max-w-[800px] flex flex-col gap-8 mx-auto items-center">
+      <Toaster />
       <Header
         onShowRules={() => setShowRules(true)}
         onRestart={() => resetGame()}
