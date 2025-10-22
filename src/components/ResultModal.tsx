@@ -29,7 +29,7 @@ export default function ResultModal({
             </p>
           </>
         )}
-        <div className="mt-8 pt-6 border-t border-gray-100">
+        <div className="mt-3 pt-6">
           <button
             className="text-sm px-8 py-2 bg-neutral-950 text-gray-100 border-2 rounded-full hover:bg-neutral-800 transition cursor-pointer"
             onClick={onClose}

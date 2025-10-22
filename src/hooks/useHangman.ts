@@ -32,7 +32,10 @@ export function useHangman(disabled = false) {
   useEffect(() => {
     if (disabled) return;
     const handler = (e: KeyboardEvent) => {
-      const key: string = e.key;
+      const key: string = e.key.toLowerCase();
+      if (key === "enter") {
+        return resetGame();
+      }
       if (!key.match(/^[a-z]$/)) {
         toast.error("Please press a letter from A-Z.", {
           id: "invalid-key",
@@ -42,6 +45,7 @@ export function useHangman(disabled = false) {
         });
         return;
       }
+
       e.preventDefault();
       addGuessedLetter(key);
     };
