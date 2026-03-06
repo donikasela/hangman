@@ -8,6 +8,7 @@ import RulesModal from "./components/RulesModal";
 import { useHangman } from "./hooks/useHangman";
 import Footer from "./components/Footer";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [showRules, setShowRules] = useState(true);
@@ -23,6 +24,7 @@ function App() {
   return (
     <div className="max-w-[800px] flex flex-col gap-8 mx-auto items-center">
       <Toaster />
+      <Analytics />
       <Header
         onShowRules={() => setShowRules(true)}
         onRestart={() => resetGame()}
@@ -43,7 +45,7 @@ function App() {
         <Keyboard
           disabled={isWinner || isLoser}
           activeLetter={guessedLetters.filter((letter) =>
-            wordToGuess.includes(letter)
+            wordToGuess.includes(letter),
           )}
           inactiveLetter={incorrectLetters}
           addGuessedLetter={addGuessedLetter}

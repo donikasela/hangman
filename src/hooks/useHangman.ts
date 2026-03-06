@@ -11,7 +11,7 @@ export function useHangman(disabled = false) {
   const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
 
   const incorrectLetters = guessedLetters.filter(
-    (letter) => !wordToGuess.includes(letter)
+    (letter) => !wordToGuess.includes(letter),
   );
   const isLoser = incorrectLetters.length >= 6;
   const isWinner = wordToGuess
@@ -23,7 +23,7 @@ export function useHangman(disabled = false) {
       if (guessedLetters.includes(letter) || isLoser || isWinner) return;
       setGuessedLetters((currentLetters) => [...currentLetters, letter]);
     },
-    [guessedLetters, isLoser, isWinner]
+    [guessedLetters, isLoser, isWinner],
   );
   const resetGame = useCallback(() => {
     setGuessedLetters([]);
